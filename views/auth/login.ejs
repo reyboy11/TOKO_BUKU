@@ -1,0 +1,23 @@
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2><%= (typeof prefill !== 'undefined' && prefill) ? ('Login — ' + prefill) : 'Login' %></h2>
+
+        <% if (typeof error !== 'undefined') { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/login" class="form-card">
+            <input class="form-input" id="username" type="text" name="username" placeholder="Username" required value="<%= typeof prefill !== 'undefined' ? prefill : '' %>">
+            <input class="form-input" type="password" name="password" placeholder="Password" required>
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Login</button>
+                <a class="btn btn-ghost" href="/register">Daftar</a>
+            </div>
+        </form>
+        <% if (typeof prefill !== 'undefined' && prefill) { %>
+            <div style="margin-top:8px;text-align:center;color:var(--muted)">Username diprefill: <strong><%= prefill %></strong>. Masukkan password untuk masuk.</div>
+            <script>document.getElementById('username') && document.getElementById('username').focus();</script>
+        <% } %>
+        <!-- quick admin login removed -->
+    </div>
+</div>

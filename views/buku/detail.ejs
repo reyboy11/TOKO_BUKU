@@ -1,0 +1,118 @@
+<div style="max-width:900px;margin:0 auto;padding:16px">
+    <a href="/buku" class="btn btn-ghost" style="margin-bottom:20px">← Kembali ke Daftar</a>
+    
+    <div style="background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 8px 28px rgba(2,6,23,0.06)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-bottom:24px">
+            <!-- Image Section -->
+            <div>
+                <% if (buku.image) { %>
+                    <img src="/uploads/<%= buku.image %>" alt="<%= buku.judul %>" style="width:100%;border-radius:12px;object-fit:cover;box-shadow:0 8px 20px rgba(2,6,23,0.1)">
+                <% } else { %>
+                    <div style="width:100%;height:300px;background:rgba(37,99,235,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)">
+                        Tidak ada gambar
+                    </div>
+                <% } %>
+                <% if(user && user.role === 'admin') { %>
+                    <div style="display:flex;gap:10px;margin-top:16px">
+                        <a href="/buku/edit/<%= buku.id %>" class="btn btn-ghost" style="flex:1;text-align:center">✏️ Edit</a>
+                        <a href="/buku/delete/<%= buku.id %>" onclick="return confirm('Hapus buku ini?')" class="btn btn-ghost" style="flex:1;text-align:center">🗑️ Hapus</a>
+                    </div>
+                <% } %>
+            </div>
+
+            <!-- Info Section -->
+            <div>
+                <h1 style="margin:0 0 12px;font-size:28px;line-height:1.3"><%= buku.judul %></h1>
+                <p style="margin:0 0 6px;color:var(--muted);font-size:16px">Oleh <strong><%= buku.penulis %></strong></p>
+                <p style="margin:0 0 12px;color:var(--muted);font-size:15px">Tahun: <%= buku.tahun %></p>
+                
+                <div style="border-top:1px solid rgba(37,99,235,0.1);padding-top:16px;margin-top:16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                        <div>
+                            <p style="margin:0;color:var(--muted);font-size:13px">Harga</p>
+                            <p style="margin:4px 0 0;font-size:26px;font-weight:bold;color:var(--accent)">Rp <%= (buku.price || 0).toLocaleString('id-ID') %></p>
+                        </div>
+                        <div>
+                            <p style="margin:0;color:var(--muted);font-size:13px">Stok Tersedia</p>
+                            <p style="margin:4px 0 0;font-size:24px;font-weight:bold" class="<%= buku.stock > 0 ? 'stock-available' : 'stock-out' %>">
+                        </div>
+                        <% if(buku.is_promo) { %>
+                            <div style="text-align:center;background:rgba(22,163,74,0.1);padding:12px 16px;border-radius:10px"> 
+                                <p style="margin:0;font-size:14px;color:#16a34a">🔥 Sedang Promo!</p>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <% if(user && user.role !== 'admin') { %>
+                        <% if(buku.stock > 0) { %>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                                <!-- Buy Now -->
+                                <form method="POST" action="/buku/buy/<%= buku.id %>" style="margin:0">
+                                    <button class="btn btn-primary" type="submit" style="width:100%;padding:14px;font-size:16px;border-radius:8px">
+                                        💳 Beli Sekarang
+                                    </button>
+                                </form>
+
+                                <!-- Add to Cart -->
+                                <form method="POST" action="/cart/add/<%= buku.id %>" style="margin:0;display:flex;gap:8px">
+                                    <input type="number" name="qty" value="1" min="1" max="<%= buku.stock %>" style="flex:1;padding:12px;border:1.5px solid rgba(37,99,235,0.2);border-radius:8px;font-size:14px">
+                                    <button class="btn btn-ghost" type="submit" style="padding:12px 18px;border-radius:8px;font-size:15px">
+                                        🛒 + Keranjang
+                                    </button>
+                                </form>
+                            </div>
+                        <% } else { %>
+                            <div class="error">
+                                ⚠️ Maaf, stok buku ini habis
+                            </div>
+                        <% } %>
+                    <% } else if(user && user.role === 'admin') { %>
+                        <div class="notice">
+                            📌 Anda melihat sebagai Admin (tidak bisa membeli)
+                        </div>
+                    <% } else { %>
+                        <a href="/register" class="btn btn-primary" style="display:block;padding:14px;text-align:center;font-size:16px;border-radius:8px;width:100%">
+                            Daftar untuk Membeli
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description (if needed) -->
+        <div style="border-top:1px solid rgba(37,99,235,0.1);padding-top:24px;margin-top:24px">
+            <h3>Informasi Lengkap</h3>
+            <table style="width:100%;border-collapse:collapse">
+                <tr style="border-bottom:1px solid rgba(37,99,235,0.1)">
+                    <td style="padding:12px;color:var(--muted);font-weight:600;width:25%">Judul</td>
+                    <td style="padding:12px"><%= buku.judul %></td>
+                </tr>
+                <tr style="border-bottom:1px solid rgba(37,99,235,0.1)">
+                    <td style="padding:12px;color:var(--muted);font-weight:600">Penulis</td>
+                    <td style="padding:12px"><%= buku.penulis %></td>
+                </tr>
+                <tr style="border-bottom:1px solid rgba(37,99,235,0.1)">
+                    <td style="padding:12px;color:var(--muted);font-weight:600">Tahun Terbit</td>
+                    <td style="padding:12px"><%= buku.tahun %></td>
+                </tr>
+                <tr>
+                    <td style="padding:12px;color:var(--muted);font-weight:600">Harga</td>
+                    <td style="padding:12px;font-weight:bold;color:var(--accent)">Rp <%= (buku.price || 0).toLocaleString('id-ID') %></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top:24px;text-align:center">
+        <a href="/buku" class="btn btn-ghost">← Kembali ke Daftar Buku</a>
+    </div>
+</div>
+
+<style>
+@media (max-width:768px){
+    div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>

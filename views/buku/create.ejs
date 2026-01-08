@@ -1,0 +1,18 @@
+<h2>Tambah Buku</h2>
+
+<div class="form-card">
+    <h3>Tambah Buku Baru</h3>
+    <form method="POST" action="/buku/store" enctype="multipart/form-data">
+        <input class="form-input" name="judul" placeholder="Judul Buku" required>
+        <input class="form-input" name="penulis" placeholder="Penulis" required>
+        <input class="form-input" name="tahun" placeholder="Tahun Terbit" required>
+        <input class="form-input" name="price" placeholder="Harga (contoh: 10000)" required>
+        <input class="form-input" name="stock" placeholder="Stok" required>
+        <label>Gambar Buku</label>
+        <input class="form-input" type="file" name="image" accept="image/*">
+        <div class="form-actions">
+            <button class="btn btn-primary">Simpan</button>
+            <a class="btn btn-ghost" href="/buku">Batal</a>
+        </div>
+    </form>
+</div>

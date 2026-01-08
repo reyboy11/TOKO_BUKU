@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Toko Buku' %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <script>
+        // theme toggle script: read localStorage and apply
+        (function(){
+            function applyTheme(t){
+                if(t==='dark') document.documentElement.classList.add('theme-dark');
+                else document.documentElement.classList.remove('theme-dark');
+                document.getElementById('theme-toggle') && (document.getElementById('theme-toggle').textContent = t==='dark' ? '☀️' : '🌙');
+            }
+            var cur = localStorage.getItem('theme') || 'light';
+            applyTheme(cur);
+            window.toggleTheme = function(){
+                cur = (localStorage.getItem('theme')||'light') === 'light' ? 'dark' : 'light';
+                localStorage.setItem('theme', cur);
+                applyTheme(cur);
+            }
+            window.addEventListener('DOMContentLoaded', function(){
+                var btn = document.getElementById('theme-toggle');
+                if(btn) btn.addEventListener('click', window.toggleTheme);
+            });
+        })();
+    </script>
+
+<%- include('partials/header') %>
+
+    <%- body %>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

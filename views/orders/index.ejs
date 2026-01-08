@@ -1,0 +1,42 @@
+<h2>📦 Pesanan Saya</h2>
+
+<% if (typeof checkout !== 'undefined' && checkout === 'success') { %>
+    <div class="form-card success" style="margin-bottom:20px">
+        <h3 style="margin-top:0;color:#16a34a">✅ Pesanan Berhasil!</h3>
+        <p>Terima kasih telah berbelanja. Pesanan Anda telah dicatat dan siap diproses.</p>
+        <a href="/buku" class="btn btn-primary" style="margin-top:12px">← Kembali Belanja</a>
+    </div>
+<% } %>
+
+<div class="book-grid">
+    <% if (!orders || orders.length === 0) { %>
+        <div class="form-card" style="grid-column:1/-1">
+            <p>Belum ada pesanan.</p>
+            <a href="/buku" class="btn btn-primary">Mulai Belanja</a>
+        </div>
+    <% } else { %>
+        <% orders.forEach(o => { %>
+            <div class="book-card">
+                <h3><%= o.judul %></h3>
+                <p class="text-muted"><%= o.penulis %> — <%= o.tahun %></p>
+                <p><strong>Tanggal:</strong> <%= o.created_at ? new Date(o.created_at).toLocaleDateString('id-ID') : '-' %></p>
+                <p>
+                    <strong>Status:</strong> 
+                    <% if(o.status === 'paid'){ %>
+                        <span style="color:#16a34a;font-weight:bold">✓ Dibayar</span>
+                    <% } else { %>
+                        <span style="color:#0284c7"><%= o.status %></span>
+                    <% } %>
+                </p>
+                <div class="actions">
+                    <form method="POST" action="/orders/pay/<%= o.order_id %>" style="display:inline">
+                        <% if (o.status !== 'paid') { %>
+                            <button class="btn btn-primary" type="submit">Beli</button>
+                        <% } %>
+                    </form>
+                    <a class="btn btn-ghost btn-small" href="/orders/delete/<%= o.order_id %>" onclick="return confirm('Batalkan pesanan ini?')">🗑️ Batalkan</a>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</div>

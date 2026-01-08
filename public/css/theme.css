@@ -1,0 +1,43 @@
+/* ===============================
+   THEME VARIABLE (GLOBAL)
+================================ */
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: rgba(37,99,235,0.08);
+    --border: rgba(15,23,42,0.08);
+}
+
+/* DARK MODE */
+body.dark {
+    --bg: #020617;
+    --card: #0f172a;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96,165,250,0.15);
+    --border: rgba(148,163,184,0.15);
+}
+
+/* ===============================
+   GLOBAL STYLE
+================================ */
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s ease, color .3s ease;
+    font-family: system-ui, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.btn-primary { background: var(--accent); color:#fff; }
+.btn-ghost {
+    border:1.5px solid var(--accent);
+    color: var(--accent);
+}
+
+/* COMPONENT LAIN TETAP PAKAI VAR */

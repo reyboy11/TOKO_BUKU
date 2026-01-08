@@ -1,0 +1,23 @@
+<div class="form-card">
+    <h2>Profil</h2>
+
+    <% if (typeof error !== 'undefined') { %>
+        <div class="error"><%= error %></div>
+    <% } %>
+    <% if (typeof success !== 'undefined') { %>
+        <div class="notice"><%= success %></div>
+    <% } %>
+
+    <form method="POST" action="/profile">
+        <label>Username</label>
+        <input class="form-input" type="text" name="username" value="<%= user.username %>" required>
+
+        <label>Password baru (kosongkan jika tidak ingin ganti)</label>
+        <input class="form-input" type="password" name="password" placeholder="Password baru">
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Simpan</button>
+            <a class="btn btn-ghost" href="/">Batal</a>
+        </div>
+    </form>
+</div>
